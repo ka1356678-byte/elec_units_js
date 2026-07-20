@@ -1,21 +1,33 @@
+// Function to calculate electricity bill
 function calculateBill(units) {
 
-    let bill;
+    let bill = 0;
 
+    // 1 to 100 units
     if (units <= 100) {
+
         bill = units * 15;
+
     }
+
+    // 101 to 200 units
     else if (units <= 200) {
-        bill = (100 * 15) + ((units - 100) * 20);
+
+        bill = units * 20;
+
     }
+
+    // Above 200 units
     else {
-        bill = (100 * 15) + (100 * 20) + ((units - 200) * 30);
+
+        bill = units * 30;
+
     }
 
     return bill;
 }
 
-
+// Function to display result
 function showBill() {
 
     let units = Number(document.getElementById("units").value);
@@ -23,5 +35,7 @@ function showBill() {
     let totalBill = calculateBill(units);
 
     document.getElementById("result").innerHTML =
-    "Units: " + units + "<br>Electricity Bill: Rs. " + totalBill;
+        "Units: " + units +
+        "<br>Total Bill: Rs. " + totalBill;
+
 }
